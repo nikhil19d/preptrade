@@ -1,4 +1,4 @@
-import { VerifyEmailType } from "@/modules/auth/auth.types"
+import { VerifyEmailType } from "@/shared/types"
 import nodemailer from "nodemailer"
 
 export const mailService = async (data: VerifyEmailType) => {

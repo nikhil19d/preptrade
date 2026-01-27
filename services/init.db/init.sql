@@ -1,16 +1,12 @@
 CREATE DATABASE user_db;
-CREATE DATABASE trade_db;
 
 CREATE USER user_service WITH PASSWORD 'password';
-CREATE USER trade_service WITH PASSWORD 'password';
 
 GRANT ALL PRIVILEGES ON DATABASE user_db TO user_service;
-GRANT ALL PRIVILEGES ON DATABASE trade_db TO trade_service;
 
 -- schema access (CRITICAL)
 \c user_db
 GRANT ALL PRIVILEGES ON SCHEMA public TO user_service;
-GRANT ALL PRIVILEGES ON SCHEMA public TO trade_service;
 
 -- future tables/sequences
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
@@ -18,10 +14,4 @@ GRANT ALL ON TABLES TO user_service;
 
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT ALL ON SEQUENCES TO user_service;
-
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-GRANT ALL ON TABLES TO trade_service;
-
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-GRANT ALL ON SEQUENCES TO trade_service;
 
